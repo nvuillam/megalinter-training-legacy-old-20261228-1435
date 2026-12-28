@@ -1,7 +1,14 @@
-select repo, avg(hours) as average_hours, MAX(hours) as worst
-from waiting_times
+SELECT
+    repo,
+    avg(hours) AS average_hours,
+    max(hours) AS worst
+FROM waiting_times
 WHERE day > current_date - 30
-group by repo
-order by 2 desc;
+GROUP BY repo
+ORDER BY average_hours DESC;
 
-SELECT * from waiting_times where repo = 'octo/demo';
+-- Reason of the sqlfluff exception (AM04): the dashboard shows every column of
+-- the table, so the query must keep the star
+SELECT * -- noqa: AM04
+FROM waiting_times
+WHERE repo = 'octo/demo';
