@@ -26,15 +26,6 @@ EXTENDS:
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
-# Linters failing on the existing code: they report but do not block, so that new
-# code is not held back by old errors. Legacy debt, remove when fixed.
-# This list replaces the one of the shared base file, so SPELL_LYCHEE stays here.
-DISABLE_ERRORS_LINTERS:
-  # Not debt: its count changes without any code change (see the base file)
-  - SPELL_LYCHEE
-  # legacy debt, remove when fixed
-  - SPELL_CSPELL
-
 # Linters run by native mode (without Docker), for the git hooks. CI keeps running every active linter
 NATIVE_LINTERS:
   - ACTION_ACTIONLINT
