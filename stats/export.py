@@ -6,7 +6,9 @@ import sys
 import tempfile
 import urllib.request
 
-API = "http://code-host.internal/api"
+# Reason of the devskim exception (DS137138): the internal code host is only
+# reachable inside the company network, where it serves plain HTTP
+API = "http://code-host.internal/api"  # DevSkim: ignore DS137138
 OUTPUT = os.path.join(tempfile.gettempdir(), "pulls.json")
 
 
