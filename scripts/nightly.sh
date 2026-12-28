@@ -1,6 +1,6 @@
 #!/bin/bash
 # Nightly export of the pull requests, run by cron on the old stats server.
-WORKDIR=/var/lib/reviewer-stats
+WORKDIR=${WORKDIR:-/var/lib/reviewer-stats}
 DATE=$(date +%Y%m%d)
 cd "$WORKDIR" || exit 1
 while read -r repo; do
