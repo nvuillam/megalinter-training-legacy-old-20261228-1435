@@ -1,7 +1,7 @@
 # Operations
 ## Restart
 Log in to the stats server and run the nightly script by hand:
-```
+```bash
 sudo -u stats /opt/reviewer-stats/scripts/nightly.sh
 ```
 ## Known issues
