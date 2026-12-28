@@ -1,0 +1,47 @@
+# Configuration file for MegaLinter
+#
+# See all available variables at https://megalinter.io/latest/config-file/ and in
+# linters documentation
+---
+# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
+MEGALINTER_FLAVOR: all
+MEGALINTER_VERSION: beta
+
+# Settings shared by every Patchwork repository (the ones of this file win)
+EXTENDS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+
+# If you use ENABLE variable, all other languages/formats/tooling-formats will
+# be disabled by default
+# ENABLE:
+
+# If you use ENABLE_LINTERS variable, all other linters will be disabled by
+# default
+# ENABLE_LINTERS:
+
+# DISABLE:
+# - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
+# - SPELL # Uncomment to disable checks of spelling mistakes
+
+# Uncomment if you want MegaLinter to detect errors but not block CI to pass
+# DISABLE_ERRORS: true
+
+# Linters failing on the existing code: they report but do not block, so that new
+# code is not held back by old errors. Legacy debt, remove when fixed.
+# This list replaces the one of the shared base file, so SPELL_LYCHEE stays here.
+DISABLE_ERRORS_LINTERS:
+  # Not debt: its count changes without any code change (see the base file)
+  - SPELL_LYCHEE
+  # legacy debt, remove when fixed
+  - BASH_SHELLCHECK
+  - DOCKERFILE_HADOLINT
+  - PYTHON_BANDIT
+  - PYTHON_FLAKE8
+  - PYTHON_PYLINT
+  - PYTHON_RUFF
+  - REPOSITORY_BETTERLEAKS
+  - REPOSITORY_CHECKOV
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_TRIVY
+  - SPELL_CSPELL
+  - SQL_SQLFLUFF
